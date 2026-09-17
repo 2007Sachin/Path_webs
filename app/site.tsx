@@ -176,12 +176,15 @@ export function Header() {
       <Logo />
       <nav className={open ? 'nav open' : 'nav'} aria-label="Main navigation" ref={navRef}>
         {navMenus.map((menu) => (
-          <details
-            key={menu.key}
-            open={openMenu === menu.key}
-            onToggle={(e) => setOpenMenu(e.currentTarget.open ? menu.key : null)}
-          >
-            <summary>{menu.label} <ChevronDown size={13} /></summary>
+          <details key={menu.key} open={openMenu === menu.key}>
+            <summary
+              onClick={(e) => {
+                e.preventDefault();
+                setOpenMenu((current) => (current === menu.key ? null : menu.key));
+              }}
+            >
+              {menu.label} <ChevronDown size={13} />
+            </summary>
             <div className="dropdown">
               {menu.links.map(([href, label]) => (
                 <a href={href} key={href} onClick={() => setOpenMenu(null)}>{label}</a>
