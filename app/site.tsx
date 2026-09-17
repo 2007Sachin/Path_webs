@@ -396,6 +396,19 @@ function TrustBand() {
   );
 }
 
+function AboutSection() {
+  return (
+    <section className="resources-section about-section">
+      <div className="section-kicker">
+        <span className="eyebrow">ABOUT PATHWISSE</span>
+        <h2>We&apos;re rebuilding the last mile of education: getting hired.</h2>
+        <p>Pathwisse is the Employability Operating System for higher education — the layer between &quot;I learned this&quot; and &quot;I can prove it.&quot; Built by Shaquantum Labs Private Limited, it takes every student on a structured path from career choice to placement readiness, turning classroom learning into proof employers actually trust.</p>
+        <a className="text-link" href="/company/about">More about Pathwisse <ArrowUpRight size={16} /></a>
+      </div>
+    </section>
+  );
+}
+
 export function CTA({ title = 'Your next chapter starts with clarity.' }: { title?: string }) {
   return (
     <section className="cta-section">
@@ -426,6 +439,7 @@ export function HomePage() {
           </div>
         </section>
         <TrustBand />
+        <AboutSection />
         <AudienceExperience />
         <EcosystemStory />
         <ProductEcosystem />
