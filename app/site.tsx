@@ -404,12 +404,12 @@ function AboutSection() {
   );
 }
 
-export function CTA({ title = 'Your next chapter starts with clarity.' }: { title?: string }) {
+export function CTA({ title = 'Your next chapter starts with clarity.', cta = 'Find your path', href = APP }: { title?: string; cta?: string; href?: string }) {
   return (
     <section className="cta-section">
       <span className="eyebrow">POTENTIAL IS JUST THE BEGINNING</span>
       <h2>{title}</h2>
-      <div className="button-row"><a className="button orange" href={APP}>Find your path <ArrowRight size={16} /></a><a className="light-link" href="/contact">Let&apos;s build together <ArrowUpRight size={16} /></a></div>
+      <div className="button-row"><a className="button orange" href={href}>{cta} <ArrowRight size={16} /></a><a className="light-link" href="/contact">Let&apos;s build together <ArrowUpRight size={16} /></a></div>
     </section>
   );
 }
