@@ -129,15 +129,10 @@ const navMenus = [
     key: 'products',
     label: 'Products',
     links: [
-      ['/product', 'Pathwisse Platform'],
       ['/product/career-voice', 'Career Voice'],
-      ['/product/career-roadmaps', 'Career Roadmaps'],
-      ['/product/practice-lab', 'Practice Lab'],
-      ['/product/projects', 'Projects'],
-      ['/product/skill-passport', 'Skill Passport'],
-      ['/product/readiness-scoring', 'Readiness Scoring'],
-      ['/product/analytics', 'Analytics'],
-      ['/product/integrations', 'Integrations'],
+      ['/product/career-roadmaps', 'AI LMS'],
+      ['/product/opportunities', 'Opportunities'],
+      ['/product/resume-builder', 'Resume Builder'],
     ],
   },
   {
@@ -207,7 +202,7 @@ export function Footer() {
     <footer>
       <div className="footer-top">
         <div><Logo /><p>From potential to possibility.<br />Capability you can build on.</p></div>
-        <div><b>Products</b><a href="/product">Pathwisse Platform</a><a href="/product/career-voice">Career Voice</a><a href="/product/projects">Projects</a><a href="/product/readiness-scoring">Readiness Scoring</a><a href="/product/analytics">Analytics</a></div>
+        <div><b>Products</b><a href="/product/career-voice">Career Voice</a><a href="/product/career-roadmaps">AI LMS</a><a href="/product/opportunities">Opportunities</a><a href="/product/resume-builder">Resume Builder</a></div>
         <div><b>Students</b><a href="/students">Overview</a><a href="/students/career-roadmaps">Career roadmaps</a><a href="/students/projects">Projects</a><a href="/students/career-readiness">Career readiness</a><a href={CAREER_VOICE_URL}>Career Voice</a></div>
         <div><b>Colleges</b><a href="/colleges">Overview</a><a href="/colleges/placement-teams">Placement teams</a><a href="/colleges/student-analytics">Student analytics</a><a href="/colleges/request-demo">Request demo</a></div>
         <div><b>Enterprise</b><a href="/enterprise">Overview</a><a href="/enterprise/upskilling">Upskilling</a><a href="/enterprise/talent-intelligence">Talent intelligence</a><a href="/enterprise/request-demo">Request demo</a></div>

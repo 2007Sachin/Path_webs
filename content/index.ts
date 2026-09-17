@@ -95,13 +95,15 @@ const primaryPages = [
 const productPages = [
   ['product', 'Pathwisse Platform', 'The connected capability platform for career direction, roadmaps, practice, projects, readiness, and analytics.', 'product', APP_AUTH_URL],
   ['product/career-voice', 'Career Voice', 'A guided career conversation that helps students compare directions and choose a useful next step.', 'student', CAREER_VOICE_URL],
-  ['product/career-roadmaps', 'Career Roadmaps', 'Role-based paths that connect skills, projects, practice, and readiness milestones.', 'product', '/students/career-roadmaps'],
+  ['product/career-roadmaps', 'AI LMS', 'An AI-guided learning management system: role-based roadmaps that connect skills, projects, practice, and readiness milestones.', 'product', '/students/career-roadmaps'],
   ['product/practice-lab', 'Practice Lab', 'Daily practice that helps learners build consistency and convert learning into usable skills.', 'student', APP_AUTH_URL],
   ['product/projects', 'Projects', 'Applied work that captures problem context, decisions, outputs, and reflection as evidence of capability.', 'product', '/students/projects'],
   ['product/skill-passport', 'Skill Passport', 'A portable view of demonstrated skills, projects, progress, and readiness context.', 'product', APP_AUTH_URL],
   ['product/readiness-scoring', 'Readiness Scoring', 'A transparent readiness layer for students, cohorts, candidates, and employees.', 'college', '/colleges/placement-readiness'],
   ['product/analytics', 'Analytics', 'Dashboards for cohort progress, skill gaps, journeys, and workforce capability.', 'college', '/contact?interest=college'],
   ['product/integrations', 'Integrations', 'A practical integration layer for college systems, workforce workflows, CRM, and automation partners.', 'product', '/contact?interest=general'],
+  ['product/opportunities', 'Opportunities', 'Curated roles and applied-project opportunities matched to a student’s verified skills and readiness signals.', 'student', APP_AUTH_URL],
+  ['product/resume-builder', 'Resume Builder', 'Turn verified projects, skills, and readiness evidence into a resume employers can actually trust.', 'student', APP_AUTH_URL],
 ].map(([slug, title, description, kind, href]) => mk(slug, title, description, kind as PageData['kind'], 'Explore', href));
 
 type RouteSeed = [string, string, string, PageData['kind']?];
@@ -264,6 +266,7 @@ Object.assign(pages['company/about'], {
   sections: [
     ['What Pathwisse is', 'Pathwisse is the Employability Operating System for higher education — the layer between "I learned this" and "I can prove it."'],
     ['Who built it', 'Built by Shaquantum Labs Private Limited, Pathwisse takes every student on a structured path from career choice to placement readiness, turning classroom learning into proof employers actually trust.'],
+    ['Story of the team', 'Pathwisse started with a simple observation: classroom learning and hiring decisions speak different languages. Students finish courses with grades and certificates, but employers ask a different question — can you actually do the work? The team built Pathwisse to close that last mile, connecting what a student learns to proof an employer can trust, one verified skill and project at a time.'],
   ],
 });
 
@@ -298,7 +301,7 @@ const resourceUpdates: Record<string, [string,string][]> = {
 for (const [slug, items] of Object.entries(resourceUpdates)) Object.assign(pages[slug], { sections: items.map(([a,b]) => [a,b] as [string,string]), cta: 'Request this resource', href: '/contact?interest=events' });
 for (const slug of ['customers','customers/students','customers/colleges','customers/enterprises','customers/case-studies/sample']) Object.assign(pages[slug], { noindex: true, sections: [['Proof policy','Pathwisse will not publish fake logos, testimonials, numbers, or outcomes.'],['Current state','Customer proof pages remain available as draft-like placeholders until approved stories are ready.'],['Next step','Use case study templates internally, then publish only verified customer-approved evidence.']] });
 export const hubs: Record<string, HubData> = {
-  product: { title: 'Products', description: 'Explore Pathwisse products across direction, practice, projects, readiness, analytics, and integrations.', items: productPages.filter(p => p.slug !== 'product').map(p => p.slug) },
+  product: { title: 'Products', description: 'Explore the Pathwisse products currently available: Career Voice, AI LMS, Opportunities, and Resume Builder.', items: ['product/career-voice', 'product/career-roadmaps', 'product/opportunities', 'product/resume-builder'] },
   careers: { title: 'Career roadmaps', description: 'Role pages that connect responsibilities, skills, projects, interview preparation, and next steps.', items: careers.map(c => `careers/${c.slug}`) },
   skills: { title: 'Skill guides', description: 'Skill pages that connect learning progression, practice, projects, careers, and resources.', items: skills.map(s => `skills/${s.slug}`) },
   compare: { title: 'Career comparisons', description: 'Compare roles by responsibilities, skills, tools, projects, learning curve, and transition paths.', items: comparisonPages.map(p => p.slug) },
