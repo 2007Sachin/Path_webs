@@ -18,7 +18,7 @@ import {
   Users,
   X,
 } from 'lucide-react';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { APP_AUTH_URL, CAREER_VOICE_URL } from '@/lib/site-config';
 
 export const APP = APP_AUTH_URL;
@@ -94,66 +94,101 @@ export function Logo() {
   );
 }
 
+const navMenus = [
+  {
+    key: 'students',
+    label: 'Students',
+    links: [
+      ['/students', 'Student overview'],
+      ['/students/career-roadmaps', 'Career roadmaps'],
+      ['/students/projects', 'Projects'],
+      ['/career-audit/start', 'Career audit'],
+    ],
+  },
+  {
+    key: 'colleges',
+    label: 'Colleges',
+    links: [
+      ['/colleges', 'College overview'],
+      ['/colleges/placement-teams', 'Placement teams'],
+      ['/colleges/student-readiness-audit', 'Readiness audit'],
+      ['/colleges/request-demo', 'Request demo'],
+    ],
+  },
+  {
+    key: 'enterprise',
+    label: 'Enterprise',
+    links: [
+      ['/enterprise', 'Enterprise overview'],
+      ['/enterprise/upskilling', 'Enterprise upskilling'],
+      ['/enterprise/talent-intelligence', 'Talent intelligence'],
+      ['/enterprise/request-demo', 'Request demo'],
+    ],
+  },
+  {
+    key: 'products',
+    label: 'Products',
+    links: [
+      ['/product', 'Pathwisse Platform'],
+      ['/product/career-voice', 'Career Voice'],
+      ['/product/career-roadmaps', 'Career Roadmaps'],
+      ['/product/practice-lab', 'Practice Lab'],
+      ['/product/projects', 'Projects'],
+      ['/product/skill-passport', 'Skill Passport'],
+      ['/product/readiness-scoring', 'Readiness Scoring'],
+      ['/product/analytics', 'Analytics'],
+      ['/product/integrations', 'Integrations'],
+    ],
+  },
+  {
+    key: 'resources',
+    label: 'Resources',
+    links: [
+      ['/resources/blog', 'Blog'],
+      ['/resources/case-studies', 'Case Studies'],
+    ],
+  },
+];
+
 export function Header() {
   const [open, setOpen] = useState(false);
+  const [openMenu, setOpenMenu] = useState<string | null>(null);
+  const navRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    if (!openMenu) return;
+    function onPointerDown(e: PointerEvent) {
+      if (navRef.current && !navRef.current.contains(e.target as Node)) setOpenMenu(null);
+    }
+    function onKeyDown(e: KeyboardEvent) {
+      if (e.key === 'Escape') setOpenMenu(null);
+    }
+    document.addEventListener('pointerdown', onPointerDown);
+    document.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.removeEventListener('pointerdown', onPointerDown);
+      document.removeEventListener('keydown', onKeyDown);
+    };
+  }, [openMenu]);
+
   return (
     <header className="header">
       <Logo />
-      <nav className={open ? 'nav open' : 'nav'} aria-label="Main navigation">
-        <details>
-          <summary>Students <ChevronDown size={13} /></summary>
-          <div className="dropdown">
-            <a href="/students">Student overview</a>
-            <a href="/students/career-roadmaps">Career roadmaps</a>
-            <a href="/students/projects">Projects</a>
-            <a href="/career-audit/start">Career audit</a>
-          </div>
-        </details>
-        <details>
-          <summary>Colleges <ChevronDown size={13} /></summary>
-          <div className="dropdown">
-            <a href="/colleges">College overview</a>
-            <a href="/colleges/placement-teams">Placement teams</a>
-            <a href="/colleges/student-readiness-audit">Readiness audit</a>
-            <a href="/colleges/request-demo">Request demo</a>
-          </div>
-        </details>
-        <details>
-          <summary>Enterprise <ChevronDown size={13} /></summary>
-          <div className="dropdown">
-            <a href="/enterprise">Enterprise overview</a>
-            <a href="/enterprise/upskilling">Enterprise upskilling</a>
-            <a href="/enterprise/talent-intelligence">Talent intelligence</a>
-            <a href="/enterprise/request-demo">Request demo</a>
-          </div>
-        </details>
-        <details>
-          <summary>Products <ChevronDown size={13} /></summary>
-          <div className="dropdown">
-            <a href="/product">Pathwisse Platform</a>
-            <a href="/product/career-voice">Career Voice</a>
-            <a href="/product/career-roadmaps">Career Roadmaps</a>
-            <a href="/product/practice-lab">Practice Lab</a>
-            <a href="/product/projects">Projects</a>
-            <a href="/product/skill-passport">Skill Passport</a>
-            <a href="/product/readiness-scoring">Readiness Scoring</a>
-            <a href="/product/analytics">Analytics</a>
-            <a href="/product/integrations">Integrations</a>
-          </div>
-        </details>
-        <details>
-          <summary>Resources <ChevronDown size={13} /></summary>
-          <div className="dropdown">
-            <a href="/resources/blog">Blog</a>
-            <a href="/resources/guides">Guides</a>
-            <a href="/resources/career-guides">Career Guides</a>
-            <a href="/resources/placement-guides">Placement Guides</a>
-            <a href="/resources/templates">Templates</a>
-            <a href="/resources/reports">Reports</a>
-            <a href="/resources/webinars">Webinars</a>
-            <a href="/resources/case-studies">Case Studies</a>
-          </div>
-        </details>
+      <nav className={open ? 'nav open' : 'nav'} aria-label="Main navigation" ref={navRef}>
+        {navMenus.map((menu) => (
+          <details
+            key={menu.key}
+            open={openMenu === menu.key}
+            onToggle={(e) => setOpenMenu(e.currentTarget.open ? menu.key : null)}
+          >
+            <summary>{menu.label} <ChevronDown size={13} /></summary>
+            <div className="dropdown">
+              {menu.links.map(([href, label]) => (
+                <a href={href} key={href} onClick={() => setOpenMenu(null)}>{label}</a>
+              ))}
+            </div>
+          </details>
+        ))}
       </nav>
       <div className="nav-actions">
         <a className="login" href={APP}>Log in <ArrowUpRight size={14} /></a>
@@ -173,7 +208,7 @@ export function Footer() {
         <div><b>Students</b><a href="/students">Overview</a><a href="/students/career-roadmaps">Career roadmaps</a><a href="/students/projects">Projects</a><a href="/students/career-readiness">Career readiness</a><a href={CAREER_VOICE_URL}>Career Voice</a></div>
         <div><b>Colleges</b><a href="/colleges">Overview</a><a href="/colleges/placement-teams">Placement teams</a><a href="/colleges/student-analytics">Student analytics</a><a href="/colleges/request-demo">Request demo</a></div>
         <div><b>Enterprise</b><a href="/enterprise">Overview</a><a href="/enterprise/upskilling">Upskilling</a><a href="/enterprise/talent-intelligence">Talent intelligence</a><a href="/enterprise/request-demo">Request demo</a></div>
-        <div><b>Resources</b><a href="/resources/blog">Blog</a><a href="/resources/guides">Guides</a><a href="/careers">Career roadmaps</a><a href="/skills">Skills</a><a href="/compare">Comparisons</a></div>
+        <div><b>Resources</b><a href="/resources/blog">Blog</a><a href="/resources/case-studies">Case Studies</a></div>
         <div><b>Company</b><a href="/company/about">About</a><a href="/company/partners">Partners</a><a href="/company/contact">Contact</a><a href="/company/press">Press</a></div>
         <div><b>Trust</b><a href="/trust/privacy">Privacy</a><a href="/trust/terms">Terms</a><a href="/trust/security">Security</a><a href="/trust/dpdp">DPDP</a><a href={APP}>Login</a></div>
       </div>
@@ -376,8 +411,8 @@ export function HomePage() {
         <section className="hero">
           <div className="hero-copy">
             <div className="eyebrow hero-eyebrow"><span className="orange-line" />CLARITY. CAPABILITY. POSSIBILITY.</div>
-            <h1>Pathwisse turns capability into visible, actionable proof<span className="orange-text">.</span></h1>
-            <p>A connected career-readiness and capability system for students, placement teams, and enterprises. Know what to do next, who needs support, and who can do the work.</p>
+            <h1>Know your direction.<br />Build verified proof.<br />Reach placement readiness<span className="orange-text">.</span></h1>
+            <p>Start with a direction, follow a structured roadmap, and turn daily practice into evidence you can show. Placement teams get continuous readiness visibility; enterprises hire with evidence and upskill with direction.</p>
             <div className="button-row"><a className="button" href="#audiences">Explore the three views <ArrowRight size={16} /></a><a className="text-link" href="/contact">Partner with us <ArrowUpRight size={16} /></a></div>
             <div className="hero-note"><span className="tiny-check"><Check size={11} /></span>Students: know what to do next. Placement teams: know who is ready. Enterprises: hire with evidence and upskill with direction.</div>
           </div>

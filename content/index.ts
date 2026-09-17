@@ -258,6 +258,24 @@ const campaignCopy: Record<string, { title: string; description: string; cta: st
 };
 for (const [slug, copy] of Object.entries(campaignCopy)) Object.assign(pages[slug], copy, { noindex: true, kind: 'campaign' as const, faq: [['Will my campaign source be preserved?','Yes. UTM parameters, landing page, source, referrer, and campaign ID are captured in the lead flow.']] });
 
+Object.assign(pages['company/about'], {
+  title: "We're rebuilding the last mile of education: getting hired.",
+  description: 'Pathwisse is the Employability Operating System for higher education — the layer between "I learned this" and "I can prove it."',
+  sections: [
+    ['What Pathwisse is', 'Pathwisse is the Employability Operating System for higher education — the layer between "I learned this" and "I can prove it."'],
+    ['Who built it', 'Built by Shaquantum Labs Private Limited, Pathwisse takes every student on a structured path from career choice to placement readiness, turning classroom learning into proof employers actually trust.'],
+  ],
+});
+
+Object.assign(pages['colleges'], {
+  sections: [
+    ['Visibility & Control', 'Real-time dashboard showing progress, engagement, and skill gaps across the entire student batch. One system to monitor readiness instead of scattered spreadsheets and manual faculty tracking.'],
+    ['Faculty Support', "Ready-made assessment tools, teaching content, and research support — professors don't build this from scratch. Frees faculty time for teaching instead of administrative skill-tracking work."],
+    ['Industry Connect', 'Access to mentors and industry professionals without the college having to build and maintain corporate relationships itself. Live project opportunities with companies, arranged through Pathwisse — the college gets the credit without doing the outreach.'],
+    ['Reputation & Competitive Position', "Improves the college's own placement statistics — feeds directly into rankings, NAAC/NBA scores, and reputation. Gives the college a visible \"industry-ready\" claim to use in its own admissions marketing against competing colleges."],
+  ],
+});
+
 Object.assign(pages['trust/privacy'], { title: 'Privacy Policy', description: 'How Pathwisse handles website, lead, campaign, and product-interest data.', sections: [['Scope','This policy explains how Pathwisse collects and uses information from website visitors, lead forms, campaign pages, demo requests, and product-interest journeys.'],['Data collected','We may collect name, email, phone, organization, role, audience, message, consent, source, landing page, referrer, and UTM attribution when you submit a form. Optional analytics only run after consent.'],['Use of data','We use submitted information to respond to enquiries, prepare demos, manage waitlists, understand campaign performance, and improve the website. We do not ask visitors to submit confidential information through public forms.'],['Retention and rights','Production retention, deletion, and access processes should be reviewed with legal counsel before broader data collection.'],['Legal review','This page is a production-ready draft and should receive legal review before launch.']] });
 Object.assign(pages['trust/terms'], { title: 'Terms of Service', description: 'Terms for using the Pathwisse website and public resources.', sections: [['Website use','The public website provides information, guides, campaign pages, and enquiry forms for Pathwisse audiences.'],['No guarantee','Career audit and readiness content is guidance. It does not guarantee employment, admission, hiring outcomes, or psychological certainty.'],['Acceptable use','Do not misuse forms, submit confidential third-party information, attack the service, scrape private systems, or interfere with website operation.'],['Product terms','Separate product terms may apply to the Pathwisse platform, Career Voice, institutional pilots, or enterprise deployments.'],['Legal review','These terms are a production-ready draft and should be reviewed by counsel before launch.']] });
 Object.assign(pages['trust/security'], { title: 'Security', description: 'Pathwisse security principles for public website and lead-generation systems.', sections: [['Security posture','Pathwisse applies secure headers, origin validation, server-side validation, rate limiting patterns, and careful handling of public lead data.'],['Data minimization','Public forms should collect only the information needed for the stated enquiry or campaign. Sensitive secrets and confidential customer data should not be submitted.'],['Infrastructure','The website is designed for Cloudflare-compatible deployment with D1-backed lead storage and adapter-based integrations.'],['Access and operations','Private lead data must not be exposed publicly. CRM sync failures should not cause data loss.'],['Review','Security controls should be reviewed before production traffic and whenever new integrations are enabled.']] });
