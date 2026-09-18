@@ -158,3 +158,22 @@
 .story-text h2{font-size:24px;letter-spacing:-.8px}
 .outcome-band{padding:48px 6%}
 }
+
+/* Character banner hero (pop-art illustration) */
+.char-hero{position:relative;width:100%;overflow:hidden;background:#f6be1e}
+.char-hero>img{display:block;width:100%;height:auto;max-width:100%}
+.char-hero-copy{position:absolute;top:50%;left:6%;transform:translateY(-50%);width:min(42%,520px)}
+.char-eyebrow{display:inline-block;font-size:11px;letter-spacing:2px;font-weight:700;text-transform:uppercase;color:#7a4a05;background:#ffffffb8;border:1px solid #00000014;padding:6px 12px;border-radius:30px;margin-bottom:16px}
+.char-hero-copy h1{font-size:clamp(26px,3.5vw,54px);line-height:1.04;letter-spacing:-2px;font-weight:700;color:#1d1405;margin-bottom:14px}
+.char-hero-copy p{font-size:clamp(12px,1.15vw,16px);line-height:1.6;color:#4a3406;font-weight:500;margin-bottom:20px}
+.char-hero .button{background:#17253f;color:#fff}
+.char-hero .button:hover{background:#24395f}
+.char-link{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:#1d1405}
+.char-link:hover{color:#7a4a05}
+@media(max-width:900px){
+.char-hero{background:#f6be1e}
+.char-hero-copy{position:static;transform:none;width:auto;padding:26px 6% 34px}
+.char-hero-copy h1{font-size:31px;letter-spacing:-1.2px}
+.char-hero-copy p{font-size:14.5px}
+.char-hero>img{object-fit:cover;object-position:72% center;height:230px}
+}

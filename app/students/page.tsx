@@ -1,5 +1,5 @@
-import { Header, Footer, CTA, APP, Dashboard } from '@/app/site';
-import { OpportunityList, OutcomeBand, ProofCard, ReadinessPanel, RoadmapPath, RolePicker, StoryHero, StoryRow } from '@/app/story';
+import { Header, Footer, CTA, APP } from '@/app/site';
+import { CharacterHero, OpportunityList, OutcomeBand, ProofCard, ReadinessPanel, RoadmapPath, RolePicker, StoryRow } from '@/app/story';
 import { absoluteUrl } from '@/lib/site-config';
 
 export const metadata = {
@@ -56,16 +56,15 @@ export default function Page() {
     <>
       <Header />
       <main id="main">
-        <StoryHero
-          eyebrow="FOR STUDENTS"
+        <CharacterHero
+          eyebrow="For students"
           title="You don't need more courses. You need proof."
-          blurb="Pathwisse takes you from “I don't know what to do” to “here is what I can do, and here is the evidence.” One direction, one roadmap, and work you can show."
+          blurb="From “I don't know what to do” to “here is what I can do, and here is the evidence.” One direction, one roadmap, and work you can show."
           cta="Start on Pathwisse"
           href={APP}
-          note="Free to start. No placement guarantees — just a clearer path and evidence you own."
-        >
-          <Dashboard />
-        </StoryHero>
+          image="/student-hero-proof.webp"
+          alt="Comic-style illustration of a student celebrating with a raised fist, wearing a hoodie that reads PROOF"
+        />
         {stories.map((story, index) => (
           <StoryRow
             key={story.scenario}

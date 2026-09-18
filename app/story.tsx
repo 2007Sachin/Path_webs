@@ -17,6 +17,22 @@ export function StoryHero({ eyebrow, title, blurb, cta, href, note, children }: 
   );
 }
 
+export function CharacterHero({ eyebrow, title, blurb, cta, href, image, alt }: {
+  eyebrow: string; title: string; blurb: string; cta: string; href: string; image: string; alt: string;
+}) {
+  return (
+    <section className="char-hero">
+      <img src={image} alt={alt} width={1600} height={900} />
+      <div className="char-hero-copy">
+        <span className="char-eyebrow">{eyebrow}</span>
+        <h1>{title}</h1>
+        <p>{blurb}</p>
+        <div className="button-row"><a className="button" href={href}>{cta} <ArrowRight size={16} /></a><a className="char-link" href="#story-1">See how it works <ArrowUpRight size={15} /></a></div>
+      </div>
+    </section>
+  );
+}
+
 export function StoryRow({ index, eyebrow, scenario, pain, solution, points, children }: {
   index: number; eyebrow: string; scenario: string; pain: string; solution: string; points: string[]; children: React.ReactNode;
 }) {
